@@ -1,0 +1,22 @@
+{
+  "name": "dance-audio-engineer",
+  "version": "0.1.0",
+  "description": "AI-powered audio editing for dance teachers",
+  "private": true,
+  "workspaces": [
+    "app"
+  ],
+  "scripts": {
+    "dev": "concurrently \"npm run engine:dev\" \"npm run app:dev\"",
+    "app:dev": "cd app && npm run dev",
+    "app:build": "cd app && npm run build",
+    "engine:dev": "cd engine && python -m uvicorn src.api.main:app --reload --port 8765",
+    "engine:install": "cd engine && pip install -r requirements.txt",
+    "test": "npm run test:engine && npm run test:app",
+    "test:engine": "cd engine && pytest",
+    "test:app": "cd app && npm test"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  }
+}
